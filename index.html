@@ -357,30 +357,90 @@ body{font-variant-numeric:tabular-nums}.say i{color:#4a5263}
 #lock p.note{margin:14px 0 0}
 #lockLink{color:#4a5263}
 
-/* UI Improvements */
+/* Anti-Slop UI: Spring physics, refined details, purposeful motion */
 html{scroll-behavior:smooth}
-button:not(:disabled):hover,.dd:not([aria-expanded="true"]):hover,.opt:not(.on):hover,.tb:not(.on):hover,.ahd:hover{transform:translateY(-1px);transition:all .2s cubic-bezier(.22,1,.36,1)}
-button:not(:disabled):hover{box-shadow:0 2px 8px rgba(0,44,95,.15)}
-.nx:hover,.qb.next:hover{background:#003a7a;box-shadow:0 4px 12px rgba(0,44,95,.25)}
-nav button:not(.on):hover{background:#f4f6f9;border-color:#4a90e2}
-.dd:not([aria-expanded="true"]):hover{background:#f9fafb;border-color:#4a90e2}
-button:focus-visible,.dd:focus-visible,.ahd:focus-visible,.opt:focus-visible,summary:focus-visible{outline:3px solid #0b57d0;outline-offset:2px}
+
+/* Spring-based button interactions */
+button,nav button,.dd,.opt,.tb,.ahd,.card,.htile,.inv-row,.lotu-row,.hrowb{transition:transform .3s cubic-bezier(.34,1.56,.64,1),box-shadow .3s cubic-bezier(.4,0,.2,1),background .2s ease,border-color .2s ease,opacity .2s ease}
+
+/* Button hover: subtle lift with refined shadow */
+button:not(:disabled):hover{transform:translateY(-1px) scale(1.01)}
+button:not(:disabled):active{transform:translateY(0) scale(.98);transition-duration:.1s}
+
+/* Primary buttons: stronger presence */
+.nx,.qb.next,#unlock{box-shadow:0 1px 3px rgba(0,44,95,.12),0 1px 2px rgba(0,44,95,.08)}
+.nx:hover,.qb.next:hover,#unlock:hover{background:#00356a;box-shadow:0 4px 12px rgba(0,44,95,.2),0 2px 4px rgba(0,44,95,.12);transform:translateY(-2px) scale(1.01)}
+.nx:active,.qb.next:active,#unlock:active{transform:translateY(0) scale(.99)}
+
+/* Secondary buttons: clean hover */
+nav button:not(.on):hover,.tb:not(.on):hover{background:#f9fafb;border-color:#7a90b0;transform:translateY(-1px)}
+nav button.on,.tb.on{box-shadow:0 1px 2px rgba(0,44,95,.08)}
+
+/* Dropdown: refined interaction */
+.dd:not([aria-expanded="true"]):hover{background:#fafbfc;border-color:#6a85ad;transform:translateY(-1px);box-shadow:0 2px 6px rgba(0,44,95,.08)}
+.dd[aria-expanded="true"]{box-shadow:0 0 0 3px rgba(74,144,226,.12);border-color:#4a90e2}
+
+/* Options: clear selection state */
+.opt{border:2px solid #d9dee7}
+.opt:hover:not(.on){background:#fafbfc;border-color:#9aa6b8;transform:scale(1.02)}
+.opt.on{background:#002C5F;border-color:#002C5F;box-shadow:0 2px 8px rgba(0,44,95,.2)}
+.opt:active{transform:scale(.98)}
+
+/* Accordion: smooth spring reveal */
+.ahd:hover{background:rgba(0,44,95,.02);transform:translateX(2px)}
+.chev{transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.acc.open .chev{transform:rotate(180deg)}
+
+/* Cards: elegant depth on hover */
+.card{box-shadow:0 1px 3px rgba(0,44,95,.06)}
+.card:hover,.htile:hover,.inv-row:hover,.lotu-row:hover{box-shadow:0 8px 24px rgba(0,44,95,.12),0 2px 6px rgba(0,44,95,.08);transform:translateY(-3px) scale(1.005)}
+
+/* Better interaction rows */
+.hrowb:hover{background:#f9fafb;transform:translateX(2px)}
+
+/* Focus: clear, unambiguous */
+button:focus-visible,.dd:focus-visible,.ahd:focus-visible,.opt:focus-visible,summary:focus-visible,#srQ:focus,#invQ:focus,#pw:focus{outline:3px solid #4a90e2;outline-offset:2px;box-shadow:0 0 0 1px #fff,0 0 0 4px rgba(74,144,226,.2)}
 button:focus{outline:none}
-#srQ:focus,#invQ:focus{border-color:#0b57d0;box-shadow:0 0 0 3px rgba(11,87,208,.1)}
-.qlrow button{min-height:44px;padding:10px 12px}
-.card:hover,.htile:hover,.inv-row:hover,.lotu-row:hover,.hrowb:hover{box-shadow:0 4px 12px rgba(0,44,95,.1);transform:translateY(-2px);transition:all .2s cubic-bezier(.22,1,.36,1)}
-button:disabled{cursor:not-allowed;transform:none!important}
-button:disabled:hover{box-shadow:none!important}
-#ddx{transition:opacity .2s;backdrop-filter:blur(2px)}
-.ddp{animation:slideDown .2s cubic-bezier(.22,1,.36,1)}
-@keyframes slideDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
-::selection{background:#002C5F;color:#ffffff}
-.loading{background:linear-gradient(90deg,#f4f6f9 25%,#fff 50%,#f4f6f9 75%);background-size:200% 100%;animation:loading 1.5s ease-in-out infinite;pointer-events:none}
-@keyframes loading{0%{background-position:200% 0}100%{background-position:-200% 0}}
-.empty-state{text-align:center;padding:48px 16px;color:#4a5263}
-.empty-state h3{color:#002C5F;font-size:18px;margin:0 0 8px}
+
+/* Input polish */
+#srQ,#invQ,#pw{transition:border-color .2s ease,box-shadow .2s ease}
+#srQ:hover,#invQ:hover,#pw:hover{border-color:#7a90b0}
+
+/* Touch targets */
+.qlrow button{min-height:44px;padding:10px 14px}
+
+/* Modal backdrop: refined blur */
+#ddx{transition:opacity .3s cubic-bezier(.4,0,.2,1),backdrop-filter .3s;backdrop-filter:blur(4px);background:rgba(0,32,64,.2)}
+#ddx.on{animation:fadeIn .3s cubic-bezier(.4,0,.2,1)}
+@keyframes fadeIn{0%{opacity:0}100%{opacity:1}}
+
+/* Dropdown panel: spring entrance */
+.ddp{animation:dropdownSpring .4s cubic-bezier(.34,1.56,.64,1);box-shadow:0 16px 48px rgba(0,44,95,.18),0 4px 12px rgba(0,44,95,.12)!important;transform-origin:top}
+@keyframes dropdownSpring{0%{opacity:0;transform:translateY(-12px) scale(.95)}100%{opacity:1;transform:translateY(0) scale(1)}}
+
+/* Dropdown options: refined selection */
+.ddp button:hover{background:#f9fafbc0!important;transform:translateX(2px)!important}
+.ddp button.on{background:#e8f1fc!important;box-shadow:inset 3px 0 0 #4a90e2}
+
+/* Loading: subtle shimmer */
+.loading{background:linear-gradient(100deg,#f4f6f9 20%,#ffffff 50%,#f4f6f9 80%);background-size:200% 100%;animation:shimmer 2s cubic-bezier(.4,0,.6,1) infinite;pointer-events:none;opacity:.7}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* Empty state */
+.empty-state{text-align:center;padding:48px 16px;color:#5a6477}
+.empty-state h3{color:#002C5F;font-size:18px;margin:0 0 8px;font-weight:600}
+
+/* Scroll padding for anchors */
 :target{scroll-margin-top:120px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Selection */
+::selection{background:rgba(0,44,95,.92);color:#fff}
+
+/* Disabled: clear non-interactive state */
+button:disabled{cursor:not-allowed;opacity:.5;transform:none!important;box-shadow:none!important}
+
+/* Respect motion preferences */
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
